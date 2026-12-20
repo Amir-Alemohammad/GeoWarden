@@ -125,14 +125,16 @@ class FakeProcLayer:
     name = "processes"
 
     def __init__(self, records):
-        self.closed_records = records
+        self.records = records
         self.last_closed = len(records)
+        self.recorder = None
 
     def is_applied(self):
         return False
 
     def apply(self):
-        pass
+        for record in self.records:
+            self.recorder(record)
 
     def lift(self):
         pass
